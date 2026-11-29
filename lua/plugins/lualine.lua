@@ -1,10 +1,10 @@
-local naxeforest = {
+local naxeforest = vim.fn.has 'macunix' == 1 and require 'config.aladdin_darwin' or {
     bg = '#1b222b',
     bg1 = '#222c37',
     bg2 = '#2a3745',
     bg3 = '#344456',
     fg = '#d8d5c4',
-    muted = '#a2adb4',
+    subtext0 = '#a2adb4',
     orange = '#ff9e64',
     blue = '#7faad6',
     aqua = '#86c9dc',
@@ -39,9 +39,9 @@ local theme = {
         c = { fg = naxeforest.fg, bg = naxeforest.bg1 },
     },
     inactive = {
-        a = { fg = naxeforest.muted, bg = naxeforest.bg1 },
-        b = { fg = naxeforest.muted, bg = naxeforest.bg1 },
-        c = { fg = naxeforest.muted, bg = naxeforest.bg },
+        a = { fg = naxeforest.subtext0, bg = naxeforest.bg1 },
+        b = { fg = naxeforest.subtext0, bg = naxeforest.bg1 },
+        c = { fg = naxeforest.subtext0, bg = naxeforest.bg },
     },
 }
 

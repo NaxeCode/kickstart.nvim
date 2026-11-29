@@ -15,6 +15,7 @@ local parsers = {
     'markdown_inline',
     'nu',
     'odin',
+    'python',
     'query',
     'toml',
     'tsx',
