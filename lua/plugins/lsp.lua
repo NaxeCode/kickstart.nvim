@@ -145,6 +145,7 @@ function M.setup()
         local capabilities = require('blink.cmp').get_lsp_capabilities()
 
         local servers = {
+            astro = {},
             -- Odin Language Server (install with `sudo pacman -S ols` or let Mason install it)
             ols = {},
             -- C/C++ (raylib projects). Uses system clangd at /usr/bin/clangd.
@@ -323,6 +324,7 @@ function M.setup()
     end
 
     local prettier_filetypes = {
+        astro = true,
         javascript = true,
         javascriptreact = true,
         typescript = true,
