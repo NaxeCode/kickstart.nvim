@@ -114,7 +114,7 @@ function M.setup()
             if ft == '' then return end
             local ok, lang = pcall(vim.treesitter.language.get_lang, ft)
             if ok and lang then
-                pcall(vim.treesitter.start, ev.buf, lang)
+                local started = pcall(vim.treesitter.start, ev.buf, lang)
 
                 -- Haxe Tree-sitter highlighting works, but its indentation support is
                 -- incomplete and makes <Enter> drop block indentation in `.hx` files.
@@ -134,8 +134,10 @@ function M.setup()
                     return
                 end
 
-                -- Enable treesitter-aware indentation for buffers with reliable indent support.
-                vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                -- Without an indent query (e.g. C#), keep the filetype's native indenter.
+                if started and #vim.treesitter.query.get_files(lang, 'indents') > 0 then
+                    vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
             end
         end,
     })
