@@ -91,6 +91,7 @@ local function activate()
         local plugin = require(module)
         if type(plugin.setup) == 'function' then plugin.setup() end
     end
+    require('leetcode').setup { lang = 'csharp', picker = { provider = 'telescope' } }
 end
 
 local group = vim.api.nvim_create_augroup('naxecode-pack-activate', { clear = true })
