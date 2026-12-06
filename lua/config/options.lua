@@ -15,7 +15,7 @@ opt.shiftwidth = style.indent_width
 opt.softtabstop = style.indent_width
 opt.expandtab = true
 opt.autoindent = true
-opt.cpoptions:append 'I' -- Keep a new line's autoindent when moving away with the arrow keys.
+require('custom.blank_indent').setup()
 
 -- Search
 opt.ignorecase = true
